@@ -37,6 +37,7 @@ public class ClientSocket {
 
         int port = sc.nextInt();
         sc.nextLine();
+
         System.out.println("____________________");
         System.out.println("Configurations: " + ip + " : " + port);
 
@@ -44,10 +45,10 @@ public class ClientSocket {
         Socket socket  = new Socket(ip,port);
         PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
         Scanner in = new Scanner(socket.getInputStream());
-        out.println(name);
+        out.println(name); //+
         System.out.println("Connect done!");
         System.out.println("____________________");
-        String nameServer = in.nextLine();
+
 
 
         Runnable scan = () -> {
@@ -68,7 +69,7 @@ public class ClientSocket {
         Runnable printer = () -> {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
-                    System.out.println("[" + nameServer +"] "+ in.nextLine());
+                    System.out.println(in.nextLine());
                 } catch (NoSuchElementException | IllegalStateException e) {
                     Thread.currentThread().interrupt();
                     break;
