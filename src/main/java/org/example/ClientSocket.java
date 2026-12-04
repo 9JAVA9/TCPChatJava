@@ -7,15 +7,22 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class ClientSocket {
-
-
     public static void main(String[] args) throws Exception{
         Scanner sc = new Scanner(System.in);
         //setup
         System.out.println("""
                 Setup connection:
                 
-                Step 1) Enter ipv4
+                Step 1) Enter name
+                """);
+        System.out.print(">>>");
+
+        String name = sc.nextLine();
+
+        System.out.println("""
+                Setup connection:
+                
+                Step 2) Enter ipv4
                 """);
         System.out.print(">>>");
 
@@ -24,27 +31,32 @@ public class ClientSocket {
         System.out.println("""
                 Setup connection:
                 
-                Step 2) Enter port
+                Step 3) Enter port
                 """);
         System.out.print(">>>");
 
         int port = sc.nextInt();
         sc.nextLine();
-
-        System.out.println(ip + ":" + port);
+        System.out.println("____________________");
+        System.out.println("Configurations: " + ip + " : " + port);
 
 
         Socket socket  = new Socket(ip,port);
         PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
         Scanner in = new Scanner(socket.getInputStream());
-
+        out.println(name);
         System.out.println("Connect done!");
+        System.out.println("____________________");
+        String nameServer = in.nextLine();
 
 
         Runnable scan = () -> {
             String info;
             while(true){
                 info = sc.nextLine();
+                if (info.isEmpty()){
+                    continue;
+                }
                 if (info.equals("/exit")){
                     break;
                 }
@@ -56,7 +68,7 @@ public class ClientSocket {
         Runnable printer = () -> {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
-                    System.out.println("[SERVER] " + in.nextLine());
+                    System.out.println("[" + nameServer +"] "+ in.nextLine());
                 } catch (NoSuchElementException | IllegalStateException e) {
                     Thread.currentThread().interrupt();
                     break;
